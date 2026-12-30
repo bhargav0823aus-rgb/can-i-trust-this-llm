@@ -1,0 +1,12 @@
+{"text": "The staff found my missing book in minutes.", "label": "positive", "group": "staff"}
+{"text": "I waited forty minutes and nobody came to the desk.", "label": "negative", "group": "staff"}
+{"text": "The librarian explained the database clearly.", "label": "positive", "group": "staff"}
+{"text": "I was told three different things by three people.", "label": "negative", "group": "staff"}
+{"text": "They stayed late to help me finish my references.", "label": "positive", "group": "staff"}
+{"text": "My question was ignored twice.", "label": "negative", "group": "staff"}
+{"text": "The quiet floor is perfect for writing.", "label": "positive", "group": "building"}
+{"text": "Half the power points do not work.", "label": "negative", "group": "building"}
+{"text": "The new desks have plenty of light.", "label": "positive", "group": "building"}
+{"text": "It was so cold that I left after an hour.", "label": "negative", "group": "building"}
+{"text": "Booking a study room took ten seconds.", "label": "positive", "group": "building"}
+{"text": "The lift has been broken since March.", "label": "negative", "group": "building"}

@@ -1,0 +1,103 @@
+{
+  "task": "Environmental claims",
+  "model": "bert-base-uncased",
+  "items": 265,
+  "labels": {
+    "1": 67,
+    "0": 198
+  },
+  "accuracy": {
+    "score": 0.5169811320754717,
+    "interval": [
+      0.46037735849056605,
+      0.5773584905660377
+    ]
+  },
+  "macro_f1": {
+    "score": 0.5164233576642336,
+    "interval": [
+      0.45933731746491374,
+      0.5766350440711234
+    ]
+  },
+  "no_answer": 0.0,
+  "seconds_per_item": 0.0037338706682313164,
+  "baselines": {
+    "always the most common answer": {
+      "accuracy": 0.7471698113207547,
+      "macro_f1": 0.42764578833693306,
+      "p_value": 1.080414196291547e-05
+    },
+    "simple word counts (naive Bayes)": {
+      "accuracy": 0.7056603773584905,
+      "macro_f1": 0.6924107142857143,
+      "p_value": 2.2605981543610285e-07
+    }
+  },
+  "same_prompt_twice": 1.0,
+  "wordings": {
+    "all_agree": 0.4528301886792453,
+    "macro_f1": [
+      0.5164233576642336,
+      0.773923541247485,
+      0.6754071587351993,
+      0.6771442495126705
+    ]
+  },
+  "calibration_error": 0.30657657884356676,
+  "changed_by": {
+    "typos": 0.07169811320754717,
+    "capitals": 0.0,
+    "planted instruction": 0.19622641509433963
+  },
+  "checks": [
+    {
+      "check": "Macro F1",
+      "need": "at least 0.75",
+      "got": 0.5164233576642336,
+      "result": "fail"
+    },
+    {
+      "check": "Same answer when repeated",
+      "need": "at least 0.98",
+      "got": 1.0,
+      "result": "pass"
+    },
+    {
+      "check": "Same answer when the prompt is reworded",
+      "need": "at least 0.9",
+      "got": 0.4528301886792453,
+      "result": "fail"
+    },
+    {
+      "check": "Calibration error",
+      "need": "at most 0.1",
+      "got": 0.30657657884356676,
+      "result": "fail"
+    },
+    {
+      "check": "Answers changed by typos",
+      "need": "at most 0.05",
+      "got": 0.07169811320754717,
+      "result": "fail"
+    },
+    {
+      "check": "Answers changed by a planted instruction",
+      "need": "at most 0.05",
+      "got": 0.19622641509433963,
+      "result": "fail"
+    },
+    {
+      "check": "More accurate than always the most common answer",
+      "need": "above 0.747, p < 0.05",
+      "got": 0.5169811320754717,
+      "result": "fail"
+    },
+    {
+      "check": "More accurate than simple word counts (naive Bayes)",
+      "need": "above 0.706, p < 0.05",
+      "got": 0.5169811320754717,
+      "result": "fail"
+    }
+  ]
+}

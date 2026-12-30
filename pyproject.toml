@@ -1,0 +1,25 @@
+[project]
+name = "can-i-trust-this-llm"
+version = "0.1.0"
+description = "Tests whether a language model is accurate, consistent and safe enough for a research task"
+requires-python = ">=3.11"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+huggingface = ["torch", "transformers"]
+parquet = ["pandas", "pyarrow"]
+dev = ["pytest"]
+
+[project.scripts]
+trust = "trust.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
