@@ -48,6 +48,12 @@ BERT is small and old, so this says nothing about newer chat models. It shows wh
 
 Anything it could not test is reported as **not tested**, never as a pass. The report also lists which of Australia's AI Ethics Principles need human judgement.
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 39 functions, classes and methods does, why it is there, and what uses it.
+
 ## Try it
 
 ```bash
