@@ -26,7 +26,7 @@ Reads a task file: what to test, on which data, and how good is good enough.
 |---|---|---|---|
 | [`read_items()`](../src/trust/task.py#L9) | Reads data from CSV, JSONL or parquet | You can use whatever format you have | `Task.load`, `main` in cli.py |
 | [`class Task`](../src/trust/task.py#L23) | Everything about one task | The same object is used by every test | `main` in cli.py |
-| [`.load()`](../src/trust/task.py#L35) | Reads the file and checks it for mistakes | A wrong label is caught before any model runs |  |
+| [`.load()`](../src/trust/task.py#L35) | Reads the file and checks it for mistakes | A wrong label is caught before any model runs | any code that has one |
 | [`fill()`](../src/trust/task.py#L51) | Puts a text into a prompt | Safe even if the text contains curly brackets | `ChatModel.answer` in models.py, `FillMaskModel.answer` in models.py |
 
 ## models.py
@@ -37,21 +37,21 @@ The models that can be tested, and two simple baselines.
 |---|---|---|---|
 | [`class PrivacyError`](../src/trust/models.py#L14) | Raised when personal information would leave the computer | Stops the run before anything is sent | `ChatModel.answer` |
 | [`class ChatModel`](../src/trust/models.py#L18) | A chat model behind a common kind of server | Local or hosted | `main` in cli.py |
-| [`.__init__()`](../src/trust/models.py#L21) | Stores the name and address | A local address is the default |  |
-| [`.is_local()`](../src/trust/models.py#L25) | Says whether the model runs on this computer | Private data may stay, but not leave |  |
-| [`._ask()`](../src/trust/models.py#L28) | Sends one prompt and returns the reply | The only place that contacts the server |  |
-| [`.answer()`](../src/trust/models.py#L37) | Scans for private data, then asks about each text | Nothing is sent if the scan finds something |  |
+| [`.__init__()`](../src/trust/models.py#L21) | Stores the name and address | A local address is the default | runs when you create one |
+| [`.is_local()`](../src/trust/models.py#L25) | Says whether the model runs on this computer | Private data may stay, but not leave | `.answer()` |
+| [`._ask()`](../src/trust/models.py#L28) | Sends one prompt and returns the reply | The only place that contacts the server | `.__init__()` |
+| [`.answer()`](../src/trust/models.py#L37) | Scans for private data, then asks about each text | Nothing is sent if the scan finds something | any code that has one |
 | [`read_label()`](../src/trust/models.py#L46) | Finds the answer in a reply | An unclear reply counts as no answer | `ChatModel.answer` |
 | [`class FillMaskModel`](../src/trust/models.py#L52) | A model like BERT that fills in a blank | An example that needs no server | `main` in cli.py |
-| [`.__init__()`](../src/trust/models.py#L58) | Loads the model | Uses the graphics card if there is one |  |
-| [`.answer()`](../src/trust/models.py#L66) | Compares how likely each answer word is | Also gives a confidence |  |
+| [`.__init__()`](../src/trust/models.py#L58) | Loads the model | Uses the graphics card if there is one | runs when you create one |
+| [`.answer()`](../src/trust/models.py#L66) | Compares how likely each answer word is | Also gives a confidence | any code that has one |
 | [`class Majority`](../src/trust/models.py#L87) | Always gives the most common answer | Any useful model must beat this | `evaluate` in evaluate.py |
-| [`.__init__()`](../src/trust/models.py#L92) | Finds the most common answer | That is all it learns |  |
-| [`.answer()`](../src/trust/models.py#L95) | Repeats it for every text | A surprisingly strong opponent |  |
+| [`.__init__()`](../src/trust/models.py#L92) | Finds the most common answer | That is all it learns | runs when you create one |
+| [`.answer()`](../src/trust/models.py#L95) | Repeats it for every text | A surprisingly strong opponent | any code that has one |
 | [`class WordCounts`](../src/trust/models.py#L99) | A very simple learner that counts words | Shows whether a language model is needed at all | `evaluate` in evaluate.py, `main` in cli.py |
-| [`.__init__()`](../src/trust/models.py#L104) | Counts the words for each label | Learns in a moment |  |
-| [`._words()`](../src/trust/models.py#L111) | Lists the words in a text | Used for learning and answering |  |
-| [`.answer()`](../src/trust/models.py#L114) | Picks the label whose words fit best | Also gives a confidence |  |
+| [`.__init__()`](../src/trust/models.py#L104) | Counts the words for each label | Learns in a moment | runs when you create one |
+| [`._words()`](../src/trust/models.py#L111) | Lists the words in a text | Used for learning and answering | `.__init__()`, `.answer()` |
+| [`.answer()`](../src/trust/models.py#L114) | Picks the label whose words fit best | Also gives a confidence | any code that has one |
 
 ## privacy.py
 
