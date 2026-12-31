@@ -1,5 +1,5 @@
 [project]
-name = "can-i-trust-this-llm"
+name = "llm-evaluation-toolkit"
 version = "0.1.0"
 description = "Tests whether a language model is accurate, consistent and safe enough for a research task"
 requires-python = ">=3.11"

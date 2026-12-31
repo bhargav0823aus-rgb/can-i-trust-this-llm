@@ -1,4 +1,4 @@
-# Can I Trust This LLM?
+# LLM Evaluation Toolkit
 
 "The model seems to work" is not evidence. This toolkit tests a language model on *your* task and gives a plain answer: good enough, not good enough, or undecided.
 

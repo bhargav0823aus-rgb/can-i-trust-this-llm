@@ -1,4 +1,4 @@
-# Code map: Can I Trust This LLM?
+# Code map: LLM Evaluation Toolkit
 
 Every file, class, method and function in this project: what it does, and why it is there.
 
