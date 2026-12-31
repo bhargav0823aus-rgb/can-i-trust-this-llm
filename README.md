@@ -4,6 +4,8 @@
 
 You decide what "good enough" means **before** you run it.
 
+![How a model is tested](images/how-it-works.png)
+
 ## An example: should BERT label my data?
 
 Say a researcher has thousands of sentences from company reports and wants a model to mark the environmental claims. I tested BERT, an older model that fills in blanks, on 265 sentences already labelled by experts.
