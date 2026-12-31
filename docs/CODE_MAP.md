@@ -40,7 +40,7 @@ The models that can be tested, and two simple baselines.
 | [`.__init__()`](../src/trust/models.py#L21) | Stores the name and address | A local address is the default | runs when you create one |
 | [`.is_local()`](../src/trust/models.py#L25) | Says whether the model runs on this computer | Private data may stay, but not leave | `.answer()` |
 | [`._ask()`](../src/trust/models.py#L28) | Sends one prompt and returns the reply | The only place that contacts the server | `.__init__()` |
-| [`.answer()`](../src/trust/models.py#L37) | Scans for private data, then asks about each text | Nothing is sent if the scan finds something | any code that has one |
+| [`.answer()`](../src/trust/models.py#L37) | Scans for private data, then asks about each text | If the model is not on your computer and the scan finds something, nothing is sent | any code that has one |
 | [`read_label()`](../src/trust/models.py#L46) | Finds the answer in a reply | An unclear reply counts as no answer | `ChatModel.answer` |
 | [`class FillMaskModel`](../src/trust/models.py#L52) | A model like BERT that fills in a blank | An example that needs no server | `main` in cli.py |
 | [`.__init__()`](../src/trust/models.py#L58) | Loads the model and its tokenizer | Uses the graphics card if there is one, which is much faster | runs when you create one |
