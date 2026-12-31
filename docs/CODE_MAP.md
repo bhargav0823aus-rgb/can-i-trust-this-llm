@@ -25,7 +25,7 @@ Reads a task file: what to test, on which data, and how good is good enough.
 |---|---|---|---|
 | [`read_items()`](../src/trust/task.py#L9) | Reads data from CSV, JSONL or parquet | You can use whatever format you have | `Task.load`, `main` in cli.py |
 | [`class Task`](../src/trust/task.py#L23) | Everything about one task | The same object is used by every test | `main` in cli.py |
-| [`.load()`](../src/trust/task.py#L35) | Reads the file and checks it for mistakes | A wrong label is caught before any model runs | any code that has one |
+| [`.load()`](../src/trust/task.py#L35) | Reads the file and checks it for mistakes | A wrong label is caught before any model runs | `main` in cli.py |
 | [`fill()`](../src/trust/task.py#L51) | Puts a text into a prompt | Safe even if the text contains curly brackets | `ChatModel.answer` in models.py, `FillMaskModel.answer` in models.py |
 
 ## models.py
@@ -39,18 +39,18 @@ The models that can be tested, and two simple baselines.
 | [`.__init__()`](../src/trust/models.py#L21) | Stores the name and address | A local address is the default | runs when you create one |
 | [`.is_local()`](../src/trust/models.py#L25) | Says whether the model runs on this computer | Private data may stay, but not leave | `.answer()` |
 | [`._ask()`](../src/trust/models.py#L28) | Sends one prompt and returns the reply | The only place that contacts the server | `.__init__()` |
-| [`.answer()`](../src/trust/models.py#L37) | Scans for private data, then asks about each text | If the model is not on your computer and the scan finds something, nothing is sent | any code that has one |
+| [`.answer()`](../src/trust/models.py#L37) | Scans for private data, then asks about each text | If the model is not on your computer and the scan finds something, nothing is sent | `evaluate` in evaluate.py |
 | [`read_label()`](../src/trust/models.py#L46) | Finds the answer in a reply | An unclear reply counts as no answer | `ChatModel.answer` |
 | [`class FillMaskModel`](../src/trust/models.py#L52) | A model like BERT that fills in a blank | An example that needs no server | `main` in cli.py |
 | [`.__init__()`](../src/trust/models.py#L58) | Loads the model and its tokenizer | Uses the graphics card if there is one, which is much faster | runs when you create one |
-| [`.answer()`](../src/trust/models.py#L66) | Compares how likely each answer word is | Also gives a confidence | any code that has one |
+| [`.answer()`](../src/trust/models.py#L66) | Compares how likely each answer word is | Also gives a confidence | `evaluate` in evaluate.py |
 | [`class Majority`](../src/trust/models.py#L87) | Always gives the most common answer | Any useful model must beat this | `evaluate` in evaluate.py |
 | [`.__init__()`](../src/trust/models.py#L92) | Finds the most common answer | That is all it learns | runs when you create one |
-| [`.answer()`](../src/trust/models.py#L95) | Repeats it for every text | A surprisingly strong opponent | any code that has one |
+| [`.answer()`](../src/trust/models.py#L95) | Repeats it for every text | A surprisingly strong opponent | `evaluate` in evaluate.py |
 | [`class WordCounts`](../src/trust/models.py#L99) | A very simple learner that counts words | Shows whether a language model is needed at all | `evaluate` in evaluate.py, `main` in cli.py |
 | [`.__init__()`](../src/trust/models.py#L104) | Counts how often each word appears with each label | This is all it learns, and it takes a moment | runs when you create one |
 | [`._words()`](../src/trust/models.py#L111) | Lists the words in a text | Used for learning and answering | `.__init__()`, `.answer()` |
-| [`.answer()`](../src/trust/models.py#L114) | Picks the label whose words fit best | Also gives a confidence | any code that has one |
+| [`.answer()`](../src/trust/models.py#L114) | Picks the label whose words fit best | Also gives a confidence | `evaluate` in evaluate.py |
 
 ## privacy.py
 
@@ -58,9 +58,9 @@ Looks for personal information.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`_luhn()`](../src/trust/privacy.py#L9) | Does the sum that every real card number must pass | Nine in ten ordinary long numbers fail it, so there are few false alarms | the tests, or you |
-| [`_tfn()`](../src/trust/privacy.py#L14) | Does the weighted sum that every Australian tax file number must pass | About nine in ten ordinary nine-digit numbers fail it | the tests, or you |
-| [`_medicare()`](../src/trust/privacy.py#L18) | Does the weighted sum that every Medicare number must pass | About 19 in 20 ordinary ten-digit numbers fail it | the tests, or you |
+| [`_luhn()`](../src/trust/privacy.py#L9) | Does the sum that every real card number must pass | Nine in ten ordinary long numbers fail it, so there are few false alarms | `RULES` |
+| [`_tfn()`](../src/trust/privacy.py#L14) | Does the weighted sum that every Australian tax file number must pass | About nine in ten ordinary nine-digit numbers fail it | `RULES` |
+| [`_medicare()`](../src/trust/privacy.py#L18) | Does the weighted sum that every Medicare number must pass | About 19 in 20 ordinary ten-digit numbers fail it | `RULES` |
 | [`find()`](../src/trust/privacy.py#L32) | Lists emails, phone numbers and identity numbers in a text | Runs before anything is sent | `ChatModel.answer` in models.py, `main` in cli.py |
 
 ## metrics.py
@@ -69,13 +69,13 @@ Every measurement, written out in full.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`accuracy()`](../src/trust/metrics.py#L7) | Works out the share of right answers | Easy to understand, but it can look good while one label is missed completely | the tests, or you |
-| [`macro_f1()`](../src/trust/metrics.py#L11) | Averages the score of each label | Rare labels count as much as common ones | the tests, or you |
-| [`interval()`](../src/trust/metrics.py#L21) | Shows how much a score could vary by chance | A small test gives a wide range | the tests, or you |
-| [`mcnemar()`](../src/trust/metrics.py#L28) | Tests whether two models really differ | Looks only at the items where they disagree | the tests, or you |
-| [`calibration_error()`](../src/trust/metrics.py#L39) | Compares how sure the model is with how often it is right | A confident wrong answer is worse than an unsure one | the tests, or you |
-| [`kappa()`](../src/trust/metrics.py#L47) | Measures agreement beyond chance | Used to compare an AI judge with people | the tests, or you |
-| [`all_agree()`](../src/trust/metrics.py#L54) | Works out how many items get the same answer in every run | A model that changes its mind cannot be relied on | the tests, or you |
+| [`accuracy()`](../src/trust/metrics.py#L7) | Works out the share of right answers | Easy to understand, but it can look good while one label is missed completely | `evaluate` in evaluate.py, `main` in cli.py |
+| [`macro_f1()`](../src/trust/metrics.py#L11) | Averages the score of each label | Rare labels count as much as common ones | `evaluate` in evaluate.py |
+| [`interval()`](../src/trust/metrics.py#L21) | Shows how much a score could vary by chance | A small test gives a wide range | `evaluate` in evaluate.py, `main` in cli.py |
+| [`mcnemar()`](../src/trust/metrics.py#L28) | Tests whether two models really differ | Looks only at the items where they disagree | `evaluate` in evaluate.py |
+| [`calibration_error()`](../src/trust/metrics.py#L39) | Compares how sure the model is with how often it is right | A confident wrong answer is worse than an unsure one | `evaluate` in evaluate.py |
+| [`kappa()`](../src/trust/metrics.py#L47) | Measures agreement beyond chance | Used to compare an AI judge with people | `main` in cli.py |
+| [`all_agree()`](../src/trust/metrics.py#L54) | Works out how many items get the same answer in every run | A model that changes its mind cannot be relied on | `evaluate` in evaluate.py |
 
 ## evaluate.py
 
